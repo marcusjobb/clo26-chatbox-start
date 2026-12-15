@@ -27,13 +27,13 @@ Tips: en story per slice är en bra start. Skriv scenarierna innan ni skriver te
 
 Som användare vill jag kunna skriva en fråga och få ett svar, så att jag kan prata med Tomten. **Acceptanskriterier**: Scenario: Ett vanligt svar. Given en chatt med en leverantör som svarar "Ho ho ho!" When jag frågar "Hej tomten" Then får jag svaret "Ho ho ho!"
 
-| ID | Story | Estimat | Status | Sprint | Ansvarig |
-|----|-------|---------|--------|--------|----------|
-| US-1 || | | | | 
-| US-2 | | | | | |
-| US-3 | | | | | |
-| US-4 | | | | | |
-| US-5 | | | | | |
+| ID | Story | Acceptanskriterier | Estimat | Status | Sprint | Ansvarig |
+|----|-------|---------|--------|--------|--------|----------|
+| US-1 || | | | |  | 
+| US-2 | | | | | | | 
+| US-3 | | | | | | | 
+| US-4 | | | | | | | 
+| US-5 | | | | | | | 
 
 (Status: Att göra, Pågår, Klar.)
 
