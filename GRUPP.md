@@ -22,9 +22,9 @@
 
 | Namn | Roll sprint 1 | Roll sprint 2 |
 |------|---------------|---------------|
-| Emma      | Scrum Master               |    Gitansvarig           |
+| Emma      | Scrum Master               |    Git-ansvarig           |
 | Luvinda     | Testansvarig              |   Dokumentationsansvarig            |
-| Samar     | Gitansvarig              |  Testansvarig             |
+| Samar     | Git-ansvarig              |  Testansvarig             |
 | Filippa     |  Dokumentationsansvarig             | Scrum Master              |
 
 Samma som i `SCRUM.md`. Ingen har samma roll i båda sprintarna.
