@@ -28,8 +28,8 @@ Tips: en story per slice är en bra start. Skriv scenarierna innan ni skriver te
 
 | ID | Story | Acceptanskriterier | Estimat | Status | Sprint | Ansvarig |
 |----|-------|---------|--------|--------|--------|----------|
-| US-1 |Som användare vill jag kunna skriva en fråga och få ett svar, så att jag kan prata med Tomten. |Scenario: Ett vanligt svar. **Given** en chatt med en leverantör som svarar "Ho ho ho!" **When** jag frågar "Hej tomten" **Then** får jag svaret "Ho ho ho!" |3 |Att göra |1 |  | 
-| US-2 | | | | | | | 
+| US-1 |Som användare vill jag kunna skriva en fråga och få ett svar, så att jag kan prata med Tomten. | Scenario: Ett vanligt svar. **Given** en chatt med en leverantör som svarar "Ho ho ho!" **When** jag frågar "Hej tomten" **Then** får jag svaret "Ho ho ho!" | 3 | Att göra | 1 | Ansvarig | 
+| US-2 | Som användare vill jag få begripliga felmeddelanden när något går fel, så att jag förstår vad som har hänt utan att applikationen kraschar. | Scenario 1: Fel från API. **Given** att API:t returnerar ett fel, oavsett statuskod. **When** svaret tolkas **Then** får användaren ett begripligt felmeddelande utan att applikationen kraschar. Scenario 2: Avbrutet svar. **Given** att API:t returnerer ett avbrutet svar. **When** svaret tolkas **Then** informeras användaren om att svaret har avbrutits. Scenario 3: Ogiltigt eller tomt svar. **Given** att API:t returnerar ogiltig JSON eller ett tomt svar. **When** svaret tolkas **Then** får användaren ett begripligt felmeddelande utan att applikationen kraschar. | 8 | Att göra | 1 | Ansvarig | 
 | US-3 | | | | | | | 
 | US-4 | | | | | | | 
 | US-5 | | | | | | | 
