@@ -4,15 +4,16 @@
 
 ## Grupp
 
-- **Gruppnamn:**
-- **Leverantör ni främst använder:** (Ollama, OpenRouter eller 1minAI)
-- **Kanban-verktyg och länk:**
-- **Inbjudan till `marcusjobb` bekräftad:** [ ] ja
+- **Gruppnamn:** Grupp 1
+- **Leverantör ni främst använder:** 1minAI
+- **Kanban-verktyg och länk:** Trello https://trello.com/invite/b/6b210c369db6ddabd6f1b089/ATTI74b2d5e10447e173eb695058db4fd03a6AEEFBF5/chatbox-grupp-1
+- **Inbjudan till `marcusjobb` bekräftad:** ja
 
 ## Medlemmar och Scrum-roller
 
 | Namn | Roll i gruppen | Ansvar i koden (klasser, tester, dokument) |
 |------|----------------|--------------------------------------------|
+|  |                |                                            |
 |      |                |                                            |
 |      |                |                                            |
 |      |                |                                            |
@@ -21,7 +22,10 @@
 
 | Namn | Roll sprint 1 | Roll sprint 2 |
 |------|---------------|---------------|
-|      |               |               |
+| Emma      | Scrum master               |    Gitansvarig           |
+| Luvinda     | Testansvarig              |   Dokumentationsansvarig            |
+| Samar     | Gitansvarig              |  Testansvarig             |
+| Filippa     |  Dokumentationsansvarig             | Scrum master              |
 
 Samma som i `SCRUM.md`. Ingen har samma roll i båda sprintarna.
 
