@@ -4,7 +4,7 @@
       "finish_reason": "stop",
       "message": {
         "role": "assistant",
-        "contect": ""
+        "content": ""
       }
     }
   ]
