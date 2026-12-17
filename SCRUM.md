@@ -1,8 +1,5 @@
 # Scrum: roller, daily scrum och sprintar
 
-> Den här filen är gruppens Scrum-logg. Den ligger i repots rot, heter `SCRUM.md` och följer med i zippen. Fyll i den **under** arbetet, inte i efterhand.
-> Marcus är Product Owner. Resten av rollerna fördelar ni själva, och **rollerna ska bytas mellan sprint 1 och sprint 2**.
-
 ## Sprintarna
 
 | Sprint | Datum | Sprintreview |
@@ -17,7 +14,7 @@ vad flyttades, vad fastnar, och vilken PR väntar på en granskare?
 
 ## Roller (rapporteras här, och i `GRUPP.md`)
 
-Varje person har **en roll per sprint**, och ingen har samma roll i båda sprintarna.
+Varje person har **en roll per sprint**, och ingen har samma roll i båda sprintarna. Marcus är Product Owner.
 
 | Roll | Vad rollen gör |
 |------|----------------|
@@ -26,24 +23,22 @@ Varje person har **en roll per sprint**, och ingen har samma roll i båda sprint
 | **Git-ansvarig** | Ser till att feature-brancher, PR:er och merge följer reglerna (se `START_HAR.md`). Städar gamla brancher. |
 | **Dokumentationsansvarig** | Ser till att `README.md`, `RAPPORT.md` och `BACKLOG.md` hålls aktuella. |
 
-(Har ni tre eller fem personer: dela eller slå ihop rollerna. Alla utvecklar kod oavsett roll, och alla committar.)
+Alla utvecklar kod oavsett roll, och alla committar.
 
 | Namn | Roll sprint 1 | Roll sprint 2 |
 |------|---------------|---------------|
-|      |               |               |
-|      |               |               |
-|      |               |               |
-|      |               |               |
+| Raman | Scrum Master | Dokumentationsansvarig |
+| David | Testansvarig | Scrum Master |
+| Martin | Git-ansvarig | Testansvarig |
+| Anton | Dokumentationsansvarig | Git-ansvarig |
 
 ## Daily scrum: planeringen
 
-Bestäm **innan** sprint 1 börjar, och skriv ner det:
-
-- **Tid:** (samma tid varje dag, till exempel 09:15)
-- **Hur:** (på campus, i en Discord eller Teams, eller skriftligt i en tråd om ni inte ses)
+- **Tid:** samma tid varje dag kl 9
+- **Hur:** Discord
 - **Längd:** högst 15 minuter
 - **Tre frågor, var och en:** Vad gjorde jag sedan sist? Vad gör jag idag? Vad hindrar mig?
-- **Under jul (24 dec till 3 jan):** ni behöver inte ses varje dag, men bestäm hur ofta, och skriv det här. En skriftlig daily i en tråd räknas.
+- **Under jul (24 dec till 3 jan):** En skriftlig daily i en tråd varannan dag, och ett möte efter nyår
 
 ## Daily scrum: loggen
 
@@ -51,23 +46,26 @@ En rad per möte, kort. Hindren är det viktigaste. Fyll i varje gång, inte i e
 
 | Datum | Vilka var med | Hinder | Beslut |
 |-------|---------------|--------|--------|
-|       |               |        |        |
+| 2026-12-15 | Alla | Förstå uppgiften och komma igång med startrepot. | Vi läser igenom uppgiften och koden för att börja. |
+| 2026-12-16 | Alla | Rollfördelning i gruppen. | Vi sätter upp kanbantavlan och fördelar roller och uppgifter. |
+| 2026-12-17 | Alla | Att komma igång med varsin del utan krockar. | Vi påbörjar US-1, US-2 och US-3 och städar upp inför review på fredag. |
 
 ## Sprintplanering
 
 **Sprint 1** (mån 14 dec)
-- Mål:
-- Stories vi tar (se `BACKLOG.md`):
-- Estimat totalt:
+- Mål: `OpenRouterResponseParser` tål alla felformer, och `ChatSession` minns samtalet (slice 1 och 3).
+- Stories vi tar (se `BACKLOG.md`): US-1 (David), US-2 (Martin) och US-3 (Anton), samt DOC-1 (Raman: kanban och dokument).
+- Estimat totalt: 12 timmar för US-1 till US-3.
+- Ändring under sprinten: våra första US-2 och US-3 handlade om `OneMinAiResponseParser` och `OllamaResponseParser`. När vi läste uppgiften och koden noggrannare såg vi att de redan var färdiga och hade egna tester. Vi ändrade därför korten till slice 1 (fel trots 200 och fel mitt i svaret) och slice 3 (historiken) innan arbetet på dem hade börjat.
 
 **Sprint 2** (mån 21 dec)
-- Mål:
-- Stories vi tar:
-- Estimat totalt:
+- Mål: tomten kan fakta från start, pratar elfiskt och kan starta ett nytt samtal (slice 4, 5 och 6).
+- Stories vi tar: US-4, US-5 och US-6.
+- Estimat totalt: 7 timmar, plus `RAPPORT.md`, `README.md`, städning och kodgranskning.
 
 ## Sprintreview och retrospektiv
 
 | Sprint | Vad blev klart (visade vi Marcus) | Vad blev inte klart, och varför | Vad gjorde vi bra | Vad ändrar vi till nästa sprint |
 |--------|-----------------------------------|---------------------------------|-------------------|---------------------------------|
-| 1 | | | | |
-| 2 | | | | |
+| 1 | [fylls i fre 18 dec] | [fylls i fre 18 dec] | [fylls i fre 18 dec] | [fylls i fre 18 dec] |
+| 2 | [fylls i mån 4 jan] | [fylls i mån 4 jan] | [fylls i mån 4 jan] | [fylls i mån 4 jan] |
