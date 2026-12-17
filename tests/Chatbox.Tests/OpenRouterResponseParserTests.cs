@@ -33,6 +33,7 @@ public class OpenRouterResponseParserTests
      () => OpenRouterResponseParser.Parse(401, body));
 
         Assert.Equal("No auth credentials found", exception.Message);
+        Assert.Equal(401, exception.StatusCode);
     }
 
     [Fact]
@@ -44,6 +45,7 @@ public class OpenRouterResponseParserTests
         // Act & Assert
         ChatException exception = Assert.Throws<ChatException>(() => OpenRouterResponseParser.Parse(429, body));
         Assert.Equal("Rate limit exceeded: free-models-per-min", exception.Message);
+        Assert.Equal(429, exception.StatusCode);
     }
 
     [Fact]

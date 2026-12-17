@@ -31,7 +31,7 @@ public static class OpenRouterResponseParser
                 errorMessage = $"An API error occurred (HTTP {statusCode}).";
             }
 
-            throw new ChatException(errorMessage);
+            throw new ChatException(errorMessage, statusCode);
         }
 
         JsonElement choice = document.RootElement.GetProperty("choices")[0];
