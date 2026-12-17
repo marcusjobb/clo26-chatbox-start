@@ -51,6 +51,7 @@ En rad per möte, kort. Hindren är det viktigaste. Fyll i varje gång, inte i e
 
 | Datum | Vilka var med | Hinder | Beslut |
 |-------|---------------|--------|--------|
+|2026-12-17       | Emma, Filippa, Luvinda, Samar|Luvinda kan inte plugga på lördag så vi ändrade i det föreslagna tidsschemat så att han kan göra sina delar på fredag.|Om svaret avbryts halvvägs in så ska inte halva texten visas, det ska komma upp ett begripligt felmeddelande istället.|
 |       |               |        |        |
 
 ## Sprintplanering
