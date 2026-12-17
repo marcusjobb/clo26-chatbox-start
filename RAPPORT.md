@@ -4,7 +4,9 @@
 > Reflektionen (`<förnamn>-reflektion.md`) är något annat: den är individuell och privat. Rapporten beskriver gruppens arbete och resultat.
 
 **Grupp:** Grupp 1
+
 **Repo:** `clo26-chatbox-grupp1`
+
 **Datum:** 3 Januari 2026
 
 ---
