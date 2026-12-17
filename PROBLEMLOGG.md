@@ -17,7 +17,8 @@ Numrera i ordning: `P1`, `P2`, `P3`.
 
 | ID | Datum | Typ | Vem hittade | Vad hände (steg för steg) | Förväntat | Status | Hur löstes det (commit eller PR) | Test som skyddar |
 |----|-------|-----|-------------|---------------------------|-----------|--------|----------------------------------|------------------|
-| P1 | | | | | | öppen / löst / accepterat | | |
+| P1 | 2026-12-17 | Krångel | Martin | Testet `Parse_ResponseEmpty_ThrowsChatException` föll fast parsern var rätt. Det stod `"contect"` i stället för `"content"` i `openrouter_empty_content.json`, och filnamnet hade samma stavfel först. | Testet ska bli grönt när parsern hanterar tomt svar | löst | Rättade stavningen i testfilen och filnamnet, branch `feature/us-2-felformer` | `Parse_ResponseEmpty_ThrowsChatException` |
+| P2 | 2026-12-17 | Krångel | Martin | David's US-1 och min US-2 ändrade båda `OpenRouterResponseParser.cs`. `git pull origin main` stoppades av ändringar som inte var committade. | Att kunna hämta `main` | löst | Committade mina tester, väntade tills PR #6 var mergad och slog ihop våra ändringar i `Parse` | Alla 19 tester gröna efter merge |
 
 **Test som skyddar:** när ni fixat en bugg ska ett test bevisa att den inte kommer tillbaka. Skriv testets namn här.
 

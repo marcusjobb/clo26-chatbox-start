@@ -16,15 +16,26 @@ public static class OpenRouterResponseParser
 {
     public static ChatReply Parse(int statusCode, string body)
     {
-        using JsonDocument document = JsonDocument.Parse(body);
-        if (statusCode != 200)
+        using JsonDocument document = ReadJson(statusCode, body);
+        if (statusCode != 200 || document.RootElement.TryGetProperty("error",out var error))
         {
             throw new ChatException(MessageFor(statusCode), statusCode, ReadCode(document.RootElement));
         }
         JsonElement choice = document.RootElement.GetProperty("choices")[0];
 
-        string text = choice.GetProperty("message").GetProperty("content").GetString()!;
         string? finishReason = choice.GetProperty("finish_reason").GetString();
+        
+        //Halva texten visas inte då det kan misstolkas som ett färdigt svar.
+        if (finishReason == "error")
+        {
+            throw new ChatException("Svaret avbröts mitt i. Försök igen.",statusCode);
+        }
+        string? text = choice.GetProperty("message").GetProperty("content").GetString();
+
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            throw new ChatException("OpenRouter skickade ett tomt svar.", statusCode);
+        }
         return new ChatReply(text.Trim(), finishReason);
     }
     
@@ -46,5 +57,18 @@ public static class OpenRouterResponseParser
         }
 
         return code.ValueKind == JsonValueKind.String ? code.GetString() : code.GetRawText();
+    }
+    //Ett svar som inte är JSON, till exempel HTML ger ett begripligt fel
+    private static JsonDocument ReadJson(int statusCode, string body)
+    {
+        try
+        {
+            return JsonDocument.Parse(body);
+        }
+        catch (JsonException ex)
+        {
+        throw new ChatException("Svaret från OpenRouter gick inte att läsa.", statusCode, inner: ex); 
+    }   
+        
     }
 }
