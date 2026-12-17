@@ -4,23 +4,41 @@ using Chatbox.Models;
 namespace Chatbox.Clients;
 
 /// <summary>
-/// Tolkar svaret från OpenRouter. DEN HÄR VERSIONEN KLARAR BARA DET LYCKADE SVARET (slice 1 är att göra den robust).
-///
-/// Svaret ser olika ut beroende på vad som hände, och den här koden förutsätter alltid att allt gick bra:
-/// kommer ett felsvar kraschar den (med ett obegripligt fel), i stället för att ge ett tydligt meddelande.
-/// Titta på de sparade svaren i tests/Chatbox.Tests/TestData/ (openrouter_*.json), skriv ett test per form FÖRST,
-/// och gör sedan tolkningen så att varje fel blir en <see cref="ChatException"/> med ett begripligt meddelande.
-/// Se UPPGIFT.md, avsnittet "De fyra formerna av svar från OpenRouter".
+/// Tolkar JSON-svar från OpenRouter.
+/// Hanterar lyckade svar och felsvar med HTTP-statuskod annan än 200.
 /// </summary>
 public static class OpenRouterResponseParser
 {
     public static ChatReply Parse(int statusCode, string body)
     {
         using JsonDocument document = JsonDocument.Parse(body);
+
+        if (statusCode != 200)
+        {
+            string? errorMessage = null;
+
+            if (document.RootElement.ValueKind == JsonValueKind.Object &&
+                document.RootElement.TryGetProperty("error", out JsonElement error) &&
+                error.ValueKind == JsonValueKind.Object &&
+                error.TryGetProperty("message", out JsonElement message) &&
+                message.ValueKind == JsonValueKind.String)
+            {
+                errorMessage = message.GetString();
+            }
+
+            if (string.IsNullOrWhiteSpace(errorMessage))
+            {
+                errorMessage = $"An API error occurred (HTTP {statusCode}).";
+            }
+
+            throw new ChatException(errorMessage);
+        }
+
         JsonElement choice = document.RootElement.GetProperty("choices")[0];
 
         string text = choice.GetProperty("message").GetProperty("content").GetString()!;
         string? finishReason = choice.GetProperty("finish_reason").GetString();
+
         return new ChatReply(text.Trim(), finishReason);
     }
 }
