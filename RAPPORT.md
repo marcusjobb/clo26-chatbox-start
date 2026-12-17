@@ -3,15 +3,21 @@
 > **Gruppens** rapport. Den ligger i repots rot, heter exakt `RAPPORT.md` och följer med i zippen. Fyll i den under arbetet, inte bara på slutet.
 > Reflektionen (`<förnamn>-reflektion.md`) är något annat: den är individuell och privat. Rapporten beskriver gruppens arbete och resultat.
 
-**Grupp:** (som i `GRUPP.md`)
-**Repo:** (namnet på er fork, till exempel `clo26-chatbox-grupp3`)
-**Datum:**
+**Grupp:** Grupp 1
+
+**Repo:** `clo26-chatbox-grupp1`
+
+**Datum:** 3 Januari 2026
 
 ---
 
 ## 1. Sammanfattning
 
 Tre till fem meningar: vad bygger ni, vad fungerar, vad fungerar inte än?
+
+Vi bygger en chatbox i C# där användaren pratar med Tomten via en AI-tjänst. Grundflödet med fråga och svar finns från startrepot. Just nu arbetar vi med felhantering och samtalshistorik.
+
+- Detta ska uppdateras mot slutet...!!
 
 >
 
@@ -69,7 +75,9 @@ Minst tre beslut ni tog tillsammans, och varför. Till exempel: vad händer när
 
 | Beslut | Alternativ | Varför |
 |--------|------------|--------|
-| | | |
+| 1minAI som främsta leverantör | Ollama | Flest tokens, som uppdateras varje dag |
+| Först sprint review söndag, den 20e december | Fredag, den 18e december | Vi hann inte bli klara till fredag |
+| Två par i sprint 1 | Alla väljer fritt | Färre krockar i samma filer |
 
 ## 7. Data och GDPR
 

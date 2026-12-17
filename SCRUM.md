@@ -30,20 +30,20 @@ Varje person har **en roll per sprint**, och ingen har samma roll i båda sprint
 
 | Namn | Roll sprint 1 | Roll sprint 2 |
 |------|---------------|---------------|
-|      |               |               |
-|      |               |               |
-|      |               |               |
-|      |               |               |
+| Emma      | Scrum Master               |    Git-ansvarig           |
+| Luvinda     | Testansvarig              |   Dokumentationsansvarig            |
+| Samar     | Git-ansvarig              |  Testansvarig             |
+| Filippa     |  Dokumentationsansvarig             | Scrum Master              |
 
 ## Daily scrum: planeringen
 
 Bestäm **innan** sprint 1 börjar, och skriv ner det:
 
-- **Tid:** (samma tid varje dag, till exempel 09:15)
-- **Hur:** (på campus, i en Discord eller Teams, eller skriftligt i en tråd om ni inte ses)
+- **Tid:** 09.30
+- **Hur:** Discord
 - **Längd:** högst 15 minuter
 - **Tre frågor, var och en:** Vad gjorde jag sedan sist? Vad gör jag idag? Vad hindrar mig?
-- **Under jul (24 dec till 3 jan):** ni behöver inte ses varje dag, men bestäm hur ofta, och skriv det här. En skriftlig daily i en tråd räknas.
+- **Under jul (24 dec till 3 jan):** ni behöver inte ses varje dag, men bestäm hur ofta, och skriv det här. En skriftlig daily i en tråd räknas. (mål att höras varannan dag bortsett från 24,25,26)
 
 ## Daily scrum: loggen
 
@@ -51,6 +51,7 @@ En rad per möte, kort. Hindren är det viktigaste. Fyll i varje gång, inte i e
 
 | Datum | Vilka var med | Hinder | Beslut |
 |-------|---------------|--------|--------|
+|2026-12-17       | Emma, Filippa, Luvinda, Samar|Luvinda kan inte plugga på lördag så vi ändrade i det föreslagna tidsschemat så att han kan göra sina delar på fredag.|Om svaret avbryts halvvägs in så ska inte halva texten visas, det ska komma upp ett begripligt felmeddelande istället.|
 |       |               |        |        |
 
 ## Sprintplanering
