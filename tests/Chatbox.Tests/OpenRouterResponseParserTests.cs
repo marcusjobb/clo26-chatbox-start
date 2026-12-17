@@ -19,6 +19,47 @@ public class OpenRouterResponseParserTests
 
         Assert.Equal("Ho ho ho! Renarna mår utmärkt, tack för att du frågar.", reply.Text);
     }
+    //Sceanrio: Fel trots 200
+    [Fact]
+    public void Parse_ErrorWithStatus200_ThrowsChatException()
+    {
+        string body = TestFiles.Read("openrouter_error_200.json");
+
+        Action act = () => OpenRouterResponseParser.Parse(200, body);
+
+        Assert.Throws<ChatException>(act);
+
+    }
+    // Scenario: Svaret avbryts mitt i
+    [Fact]
+    public void Parse_ErrorMidResponse_ThrowsChatException()
+    {
+        string body = TestFiles.Read("openrouter_error_mid.json");
+
+        Action act = () => OpenRouterResponseParser.Parse(200, body);
+
+        Assert.Throws<ChatException>(act);
+    }
+    //Svaret är inte JSON
+    [Fact]
+    public void Parse_NotJson_ThrowsChatException()
+    {
+        string body = "<html>Bad gateway</html>";
+
+        Action act = () => OpenRouterResponseParser.Parse(502, body);
+
+        Assert.Throws<ChatException>(act);
+    }
+    //Scenario: Svaret är Tomt
+    [Fact]
+    public void Parse_ResponseEmpty_ThrowsChatException()
+    {
+        string body = TestFiles.Read("openrouter_empty_content.json");
+
+        Action act = () => OpenRouterResponseParser.Parse(200, body);
+
+        Assert.Throws<ChatException>(act);
+    }
 
     // De fyra formerna står i UPPGIFT.md. Skriv ett test för var och en, plus två egna: inte JSON, och tom text.
     // TODO: openrouter_error_401.json  (fel före något hänt: statuskod som inte är 200)
