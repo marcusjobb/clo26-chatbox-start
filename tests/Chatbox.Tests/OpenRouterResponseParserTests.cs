@@ -1,6 +1,7 @@
 using Chatbox.Clients;
 using Chatbox.Models;
 
+
 namespace Chatbox.Tests;
 
 /// <summary>
@@ -19,6 +20,80 @@ public class OpenRouterResponseParserTests
 
         Assert.Equal("Ho ho ho! Renarna mår utmärkt, tack för att du frågar.", reply.Text);
     }
+
+    [Fact]
+    public void Parse_UnauthorizedResponse_ThrowsChatException()
+    {
+        //Arrange
+        string body = TestFiles.Read("openrouter_error_401.json");
+
+
+        //Act & Assert
+        ChatException exception = Assert.Throws<ChatException>(
+     () => OpenRouterResponseParser.Parse(401, body));
+
+        Assert.Equal("No auth credentials found", exception.Message);
+        Assert.Equal(401, exception.StatusCode);
+    }
+
+    [Fact]
+    public void Parse_TooManyRequests_ThrowsChatException()
+    {
+        // Arrange
+        string body = TestFiles.Read("openrouter_error_429.json");
+
+        // Act & Assert
+        ChatException exception = Assert.Throws<ChatException>(() => OpenRouterResponseParser.Parse(429, body));
+        Assert.Equal("Rate limit exceeded: free-models-per-min", exception.Message);
+        Assert.Equal(429, exception.StatusCode);
+    }
+
+    [Fact]
+    public void Parse_MissingErrorMessage_ThrowsChatException()
+    {
+        // Arrange
+        string body = """
+    {
+        "error": {
+            "code": 401
+        }
+    }
+    """;
+        // Act & Assert
+
+        Assert.Throws<ChatException>(() => OpenRouterResponseParser.Parse(401, body));
+
+    }
+
+    [Theory]
+    [InlineData("null")]
+    [InlineData("\"\"")]
+    [InlineData("\"   \"")]
+    public void Parse_EmptyErrorMessage_UsesFallbackMessage(string message)
+    {
+        // Arrange
+        string body = "{\"error\":{\"code\":401,\"message\":" + message + "}}";
+
+        // Act & Assert
+        ChatException exception = Assert.Throws<ChatException>(
+            () => OpenRouterResponseParser.Parse(401, body));
+
+        Assert.Equal("An API error occurred (HTTP 401).", exception.Message);
+    }
+
+    [Fact]
+    public void Parse_MissingErrorObject_UsesFallbackMessage()
+    {
+        // Arrange
+        string body = "{}";
+
+        // Act & Assert
+        ChatException exception = Assert.Throws<ChatException>(
+            () => OpenRouterResponseParser.Parse(401, body));
+
+        Assert.Equal("An API error occurred (HTTP 401).", exception.Message);
+    }
+
 
     // De fyra formerna står i UPPGIFT.md. Skriv ett test för var och en, plus två egna: inte JSON, och tom text.
     // TODO: openrouter_error_401.json  (fel före något hänt: statuskod som inte är 200)
