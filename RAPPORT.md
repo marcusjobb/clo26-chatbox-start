@@ -69,7 +69,7 @@ Minst tre beslut ni tog tillsammans, och varför. Till exempel: vad händer när
 
 | Beslut | Alternativ | Varför |
 |--------|------------|--------|
-| | | |
+|Visa inte om vi bara får halva texten för användaren|Visa halva texten för användaren|Halvt svar kan tolkas som ett färdigt svar av användaren|
 
 ## 7. Data och GDPR
 
