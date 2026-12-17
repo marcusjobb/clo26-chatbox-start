@@ -17,10 +17,34 @@ public static class OpenRouterResponseParser
     public static ChatReply Parse(int statusCode, string body)
     {
         using JsonDocument document = JsonDocument.Parse(body);
+        if (statusCode != 200)
+        {
+            throw new ChatException(MessageFor(statusCode), statusCode, ReadCode(document.RootElement));
+        }
         JsonElement choice = document.RootElement.GetProperty("choices")[0];
 
         string text = choice.GetProperty("message").GetProperty("content").GetString()!;
         string? finishReason = choice.GetProperty("finish_reason").GetString();
         return new ChatReply(text.Trim(), finishReason);
+    }
+    
+    private static string MessageFor(int statusCode) => statusCode switch
+    {
+        401 => "Fel API-nyckel. Kontrollera nyckeln och försök igen.",
+        402 => "Krediten hos OpenRouter är slut. Fyll på eller välj en gratismodell.",
+        429 => "För många frågor på kort tid. Vänta en minut och försök igen.",
+        400 => "Förfrågan nekades, troligen fel modellnamn. Kontrollera modellen.",
+        _ => "Något gick fel hos OpenRouter. Försök igen om en stund."
+    };
+
+    private static string? ReadCode(JsonElement root)
+    {
+        if (!root.TryGetProperty("error", out JsonElement error) ||
+            !error.TryGetProperty("code", out JsonElement code))
+        {
+            return null;
+        }
+
+        return code.ValueKind == JsonValueKind.String ? code.GetString() : code.GetRawText();
     }
 }
