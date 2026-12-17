@@ -28,13 +28,39 @@ Tips: en story per slice är en bra start. Skriv scenarierna innan ni skriver te
 | ID | Story | Estimat | Status | Sprint | Ansvarig |
 |----|-------|---------|--------|--------|----------|
 | US-1 | | | | | |
-| US-2 | | | | | |
+| US-2 | Felmeddelanden vid fel trots 200 och fel mitt i svaret | 4 h | Klar | 1 | Martin |
 | US-3 | | | | | |
 | US-4 | | | | | |
 | US-5 | | | | | |
 
 (Status: Att göra, Pågår, Klar.)
 
+```
+### US-2: Felmeddelanden vid fel trots 200 och fel mitt i svaret
+Som användare vill jag få besked när svaret är trasigt, så att jag inte tror att en halv text är ett svar.
+Estimat: 4 timmar     Status: Klar     Sprint: 1     Ansvarig: Martin
+
+Acceptanskriterier:
+  Scenario: Fel trots 200
+    Given ett svar med statuskod 200 och ett fel
+    When jag frågar tomten
+    Then får jag ett felmeddelande
+
+  Scenario: Svaret avbryts mitt i
+    Given ett svar som slutar mitt i
+    When jag frågar tomten
+    Then får jag ett felmeddelande i stället för halva texten
+
+  Scenario: Svaret är inte JSON
+    Given ett svar som är en HTML-sida
+    When jag frågar tomten
+    Then får jag ett felmeddelande
+
+  Scenario: Tomt svar
+    Given ett svar utan text
+    When jag frågar tomten
+    Then får jag ett felmeddelande
+```
 ## Sprintar
 
 | Sprint | Datum | Vad blev klart | Vad lärde vi oss | Estimerat mot faktiskt |
