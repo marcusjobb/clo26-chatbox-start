@@ -1,0 +1,6 @@
+﻿{
+  "error": {
+    "code": 400,
+    "message": "openrouter/does-not-exist is not a valid model ID"
+  }
+}
