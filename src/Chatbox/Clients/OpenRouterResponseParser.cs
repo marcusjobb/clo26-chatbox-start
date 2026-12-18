@@ -4,20 +4,16 @@ using Chatbox.Models;
 namespace Chatbox.Clients;
 
 /// <summary>
-/// Tolkar svaret från OpenRouter. DEN HÄR VERSIONEN KLARAR BARA DET LYCKADE SVARET (slice 1 är att göra den robust).
-///
-/// Svaret ser olika ut beroende på vad som hände, och den här koden förutsätter alltid att allt gick bra:
-/// kommer ett felsvar kraschar den (med ett obegripligt fel), i stället för att ge ett tydligt meddelande.
-/// Titta på de sparade svaren i tests/Chatbox.Tests/TestData/ (openrouter_*.json), skriv ett test per form FÖRST,
-/// och gör sedan tolkningen så att varje fel blir en <see cref="ChatException"/> med ett begripligt meddelande.
-/// Se UPPGIFT.md, avsnittet "De fyra formerna av svar från OpenRouter".
+/// Tolkar svaret från OpenRouter. Ett lyckat svar blir en <see cref="ChatReply"/>.
+/// Alla fel (statuskod som inte är 200, fel trots 200, fel mitt i svaret, svar som inte är JSON och tom text)
+/// blir en <see cref="ChatException"/> med ett begripligt meddelande på svenska.
 /// </summary>
 public static class OpenRouterResponseParser
 {
     public static ChatReply Parse(int statusCode, string body)
     {
         using JsonDocument document = ReadJson(statusCode, body);
-        if (statusCode != 200 || document.RootElement.TryGetProperty("error",out var error))
+        if (statusCode != 200 || document.RootElement.TryGetProperty("error",out _))
         {
             throw new ChatException(MessageFor(statusCode), statusCode, ReadCode(document.RootElement));
         }
@@ -67,8 +63,8 @@ public static class OpenRouterResponseParser
         }
         catch (JsonException ex)
         {
-        throw new ChatException("Svaret från OpenRouter gick inte att läsa.", statusCode, inner: ex); 
-    }   
+            throw new ChatException("Svaret från OpenRouter gick inte att läsa.", statusCode, inner: ex); 
+        }   
         
     }
 }
