@@ -49,6 +49,42 @@ public class OpenRouterResponseParserTests
     }
 
     [Fact]
+    public void Parse_ErrorWithStatus200_ThrowsChatException()
+    {
+        // Arrange
+        string body = TestFiles.Read("openrouter_error_200.json");
+
+        // Act & Assert
+        ChatException exception = Assert.Throws<ChatException>(
+            () => OpenRouterResponseParser.Parse(200, body));
+
+        Assert.Equal("Provider returned error", exception.Message);
+        Assert.Equal(200, exception.StatusCode);
+    }
+
+    [Fact]
+    public void Parse_ErrorWithStatus200AndMissingMessage_ThrowsChatException()
+    {
+        //Arrange
+        string body = """
+        {
+            "error": {
+                "code": 502
+            }
+        }
+        """;
+        //Act & Assert
+        ChatException exception = Assert.Throws<ChatException>(() => OpenRouterResponseParser.Parse(200, body));
+        Assert.False(string.IsNullOrWhiteSpace(exception.Message));
+        Assert.Equal(200, exception.StatusCode);
+
+    }
+
+
+
+
+
+    [Fact]
     public void Parse_MissingErrorMessage_ThrowsChatException()
     {
         // Arrange
