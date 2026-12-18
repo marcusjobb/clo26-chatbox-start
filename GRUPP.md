@@ -33,9 +33,9 @@ Skriv in varje persons git-namn exakt som det står i `git config user.name`. Sk
 
 | Namn | Git-namn (`user.name`) | Ansvar i koden | Ansvar i dokument |
 |------|------------------------|----------------|-------------------|
-| Raman | Raman | Hjälper till vid behov, granskar PR:er | `GRUPP.md`, `SCRUM.md`, `BACKLOG.md`, kanbantavlan |
+| Raman | Raman Tajerian | Hjälper till vid behov, granskar PR:er | `GRUPP.md`, `SCRUM.md`, `BACKLOG.md`, kanbantavlan |
 | David | David Billfeldt | US-1, slice 1 (felformer före svar) | Gherkin för US-1 i `BACKLOG.md` |
-| Martin | Martin Backlund | US-2, slice 1 (fel trots 200, fel mitt i, egna fall) | Gherkin för US-2, beslutet om halv text i `RAPPORT.md` |
+| Martin | Martin | US-2, slice 1 (fel trots 200, fel mitt i, egna fall) | Gherkin för US-2, beslutet om halv text i `RAPPORT.md` |
 | Anton | Abjorq | US-3, slice 3 (historik i `ChatSession`) | Gherkin för US-3, `README.md` |
 
 ## Gruppregler
