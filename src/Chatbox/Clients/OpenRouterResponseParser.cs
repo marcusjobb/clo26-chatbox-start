@@ -27,7 +27,10 @@ public static class OpenRouterResponseParser
             throw new ChatException($"Could not read the API response as valid JSON (HTTP {statusCode}).", statusCode, inner: ex);
         }
 
-        if (statusCode != 200)
+        bool hasErrorObject = root.ValueKind == JsonValueKind.Object &&
+                       root.TryGetProperty("error", out _);
+
+        if (statusCode != 200 || hasErrorObject)
         {
             throw CreateErrorException(root, statusCode);
         }
