@@ -109,6 +109,25 @@ public class OpenRouterResponseParserTests
         Assert.Equal(200, exception.StatusCode);
     }
 
+    [Fact]
+    public void Parse_InterruptedResponseWithoutErrorMessage_UsesFallbackMessage()
+    {
+        const string json = """
+        {
+          "choices": [
+            {
+              "finish_reason": "error",
+              "message": { "content": "Partial text..." }
+            }
+          ]
+        }
+        """;
+
+        var ex = Assert.Throws<ChatException>(() => OpenRouterResponseParser.Parse(200, json));
+
+        Assert.Contains("The connection was interrupted.", ex.Message);
+    }
+
     [Theory]
     [InlineData("<html>Bad gateway</html>")]
     [InlineData("{not valid json")]
