@@ -26,6 +26,48 @@ public class ChatSessionTests
         Assert.Equal("Ho ho ho!", reply.Text);
     }
 
+    // Kontrollera att användarens meddelande och svaret sparas.
+    [Fact]
+    public async Task AskAsync_SavesUserMessageAndAssistantReply()
+    {
+        // Arrange
+        IChatClient client = Substitute.For<IChatClient>();
+        client.SendAsync(Arg.Any<IReadOnlyList<ChatMessage>>(), Arg.Any<CancellationToken>())
+              .Returns(new ChatReply("Ho ho ho!"));
+
+        var session = new ChatSession(client);
+
+        // Act
+        await session.AskAsync("Hej tomten");
+
+        // Assert
+        Assert.Equal(2, session.History.Count);
+        Assert.Equal(ChatMessage.User("Hej tomten"), session.History[0]);
+        Assert.Equal(ChatMessage.Assistant("Ho ho ho!"), session.History[1]);
+    }
+
+    // Kontrollerar att frågan inte sparas om klienten kastar ett fel.
+    [Fact]
+    public async Task AskAsync_WhenClientThrowsException_DoesNotSaveQuestion()
+    {
+        // Arrange
+        IChatClient client = Substitute.For<IChatClient>();
+
+        client.SendAsync(
+            Arg.Any<IReadOnlyList<ChatMessage>>(),
+            Arg.Any<CancellationToken>())
+            .Returns<Task<ChatReply>>(
+                _ => throw new ChatException("API error", 500));
+
+        var session = new ChatSession(client);
+
+        // Act & Assert
+        await Assert.ThrowsAsync<ChatException>(
+            () => session.AskAsync("Hej tomten"));
+
+        Assert.Empty(session.History);
+    }
+
     [Fact]
     public async Task AskAsync_SecondQuestion_SendsWholeHistoryInOrder()
     {
@@ -48,5 +90,5 @@ public class ChatSessionTests
 
     // TODO slice 4: de inbakade fakta finns först i historiken, redan vid första frågan.
     // TODO slice 5: tomteprompten finns först i historiken.
-    // TODO: när klienten kastar ChatException ska historiken inte få en halv fråga utan svar. Besluta och testa.
+
 }

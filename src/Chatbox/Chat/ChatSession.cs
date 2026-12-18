@@ -22,6 +22,9 @@ public sealed class ChatSession
     private readonly IChatClient _client;
     private readonly List<ChatMessage> _history = new();
 
+    // Gör det möjligt att läsa samtalshistoriken utan att ändra den.
+    public IReadOnlyList<ChatMessage> History => _history;
+
     public ChatSession(IChatClient client) => _client = client;
 
     public async Task<ChatReply> AskAsync(string userText, CancellationToken cancellationToken = default)
