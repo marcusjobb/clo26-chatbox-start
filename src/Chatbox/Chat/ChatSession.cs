@@ -20,13 +20,16 @@ namespace Chatbox.Chat;
 public sealed class ChatSession
 {
     private readonly IChatClient _client;
+    private readonly List<ChatMessage> _history = new();
 
     public ChatSession(IChatClient client) => _client = client;
 
-    public Task<ChatReply> AskAsync(string userText, CancellationToken cancellationToken = default)
+    public async Task<ChatReply> AskAsync(string userText, CancellationToken cancellationToken = default)
     {
-        // Bara den här frågan skickas, ingen historik. Det är därför det inte finns något minne.
-        var message = new List<ChatMessage> { ChatMessage.User(userText) };
-        return _client.SendAsync(message, cancellationToken);
+       var question = ChatMessage.User(userText);
+       ChatReply reply = await _client.SendAsync([.. _history, question], cancellationToken);
+        _history.Add(question);
+        _history.Add(ChatMessage.Assistant(reply.Text));
+        return reply;
     }
 }
