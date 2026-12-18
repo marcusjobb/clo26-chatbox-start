@@ -41,6 +41,7 @@ public class ChatSessionTests
         await session.AskAsync("Vad heter jag?");
 
         // Assert
+        Assert.Equal(2, sent.Count);
         Assert.Equal(new[] { ChatMessage.User("Jag heter Kim"), ChatMessage.Assistant("Hej Kim!"),
             ChatMessage.User("Vad heter jag?") }, sent[1]);
     }
