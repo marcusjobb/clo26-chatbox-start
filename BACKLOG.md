@@ -8,7 +8,7 @@ Marcus är Product Owner. Ni skriver user stories, estimerar och tar dem i prior
 |----|-------|---------|--------|--------|----------|
 | US-1 | Begripliga felmeddelanden när leverantören svarar med fel (401, 402, 429, 400) | 4 timmar | Klar | 1 | David |
 | US-2 | Besked när svaret är trasigt eller avbryts mitt i | 4 timmar | Klar | 1 | Martin |
-| US-3 | Tomten minns samtalet | 4 timmar | Att göra | 1 | Anton |
+| US-3 | Tomten minns samtalet | 4 timmar | Klar | 1 | Anton |
 
 (Status: Att göra, Pågår, Klar.)
 
@@ -74,7 +74,7 @@ Scenario: Svaret saknar text
 
 ### US-3: Tomten minns samtalet
 Som användare vill jag att tomten minns det jag sagt tidigare i samtalet, så att jag inte behöver upprepa mig.
-Estimat: 4 timmar     Status: Att göra     Sprint: 1     Ansvarig: Anton
+Estimat: 4 timmar     Status: Klar     Sprint: 1     Ansvarig: Anton
 
 Acceptanskriterier (Gherkin):
 
