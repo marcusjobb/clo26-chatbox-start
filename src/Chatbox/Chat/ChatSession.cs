@@ -7,7 +7,7 @@ namespace Chatbox.Chat;
 /// Kärnan i chatboxen. Den känner bara till <see cref="IChatClient"/>, aldrig OpenRouter eller 1minAI.
 /// Då kan den testas med en mock, helt utan nätverk.
 ///
-/// Historiken: Varje fråga och svar sparas i _history, och hela listan skickad med vid nästa anrop,
+/// Historiken: Varje fråga och svar sparas i _history, och hela listan skickas med vid nästa anrop,
 /// så tomten minns vad som sagts. Frågan sparas först när svaret har kommit, så ett fel lämnar ingen halv fråga.
 ///
 /// Slice 3: historiken. Hela chatten är en lista av meddelanden som skickas med vid varje anrop.
