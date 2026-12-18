@@ -1,11 +1,8 @@
 # Rapport: Tomtens automagiska chatbox
 
-> **Gruppens** rapport. Den ligger i repots rot, heter exakt `RAPPORT.md` och följer med i zippen. Fyll i den under arbetet, inte bara på slutet.
-> Reflektionen (`<förnamn>-reflektion.md`) är något annat: den är individuell och privat. Rapporten beskriver gruppens arbete och resultat.
-
-**Grupp:** (som i `GRUPP.md`)
-**Repo:** (namnet på er fork, till exempel `clo26-chatbox-grupp3`)
-**Datum:**
+**Grupp:** Grupp 2
+**Repo:** `clo26-chatbox-grupp2`
+**Datum:** 2027-01-03
 
 ---
 
@@ -48,7 +45,7 @@ Länk till körningen i GitHub Actions och vad som händer när ett test faller.
 
 Detaljer finns i `SCRUM.md`. Här sammanfattar ni.
 
-**Roller:** (vem hade vilken roll i sprint 1 och sprint 2)
+**Roller:** 
 
 | Sprint | Mål | Klart | Estimerat mot faktiskt | Det vi ändrade efteråt |
 |--------|-----|-------|------------------------|------------------------|

@@ -17,7 +17,7 @@ Numrera i ordning: `P1`, `P2`, `P3`.
 
 | ID | Datum | Typ | Vem hittade | Vad hände (steg för steg) | Förväntat | Status | Hur löstes det (commit eller PR) | Test som skyddar |
 |----|-------|-----|-------------|---------------------------|-----------|--------|----------------------------------|------------------|
-| P1 | | | | | | öppen / löst / accepterat | | |
+| P1 | 2026-12-18 | Bugg | Max | OpenRouter-parsern gav inte ett begripligt fel för alla felformer; tomt innehåll kunde bli ett tomt svar och ogiltig JSON gav `JsonReaderException`. | Felaktiga svar ska ge `ChatException` med ett begripligt meddelande, inte ett tomt svar eller ett rått parserfel. | Löst | Felobjekt och avbrutna svar översätts till `ChatException`; ogiltig JSON fångas och tom text avvisas. Ändringen är på `slice1`; komplettera med commit eller PR när den finns. | `Parse_ChatGenerationFailed_ThrowsChatExceptionWithTheMessage`; `Parse_NotJson_ThrowsChatException`; `Parse_EmptyText_ThrowsChatExceptionWithTheMessage` |
 
 **Test som skyddar:** när ni fixat en bugg ska ett test bevisa att den inte kommer tillbaka. Skriv testets namn här.
 

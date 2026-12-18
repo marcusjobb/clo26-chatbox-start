@@ -1,0 +1,21 @@
+﻿{
+  "id": "gen-1700000000-AbCdEfGhIjKlMnOp",
+  "provider": "ExampleProvider",
+  "model": "example/free-model:free",
+  "object": "chat.completion",
+  "created": 1700000000,
+  "choices": [
+    {
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "refusal": null
+      }
+    }
+  ],
+  "usage": { "prompt_tokens": 24, "completion_tokens": 17, "total_tokens": 41 }
+}
