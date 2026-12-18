@@ -24,9 +24,28 @@ public class ChatSessionTests
         ChatReply reply = await session.AskAsync("Hej tomten");
 
         Assert.Equal("Ho ho ho!", reply.Text);
-    }
 
-    // TODO slice 3: andra frågan skickar med BÅDE första frågan, första svaret och den nya frågan.
+    }
+    
+    [Fact]
+    public async Task AskAsync_SecondQuestion_SendsWholeHistory()
+    {
+        IChatClient client = Substitute.For<IChatClient>();
+        client.SendAsync(Arg.Any<IReadOnlyList<ChatMessage>>(), Arg.Any<CancellationToken>())
+              .Returns(new ChatReply("Hej Oliver!"), new ChatReply("Du heter Oliver."));
+        var session = new ChatSession(client);
+
+        await session.AskAsync("Jag heter Oliver");
+        await session.AskAsync("Vad heter jag?");
+
+        await client.Received(1).SendAsync(
+            Arg.Is<IReadOnlyList<ChatMessage>>(h =>
+                h.Count == 3 &&
+                h[0] == ChatMessage.User("Jag heter Oliver") &&
+                h[1] == ChatMessage.Assistant("Hej Oliver!") &&
+                h[2] == ChatMessage.User("Vad heter jag?")),
+            Arg.Any<CancellationToken>());
+    }
     //   Tips: kontrollera argumentet med client.Received().SendAsync(Arg.Is<IReadOnlyList<ChatMessage>>(h => ...), ...)
     //   eller använd FakeChatClient och läs LastHistory.
     // TODO slice 4: de inbakade fakta finns först i historiken, redan vid första frågan.
