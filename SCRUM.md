@@ -52,10 +52,9 @@ En rad per möte, kort. Hindren är det viktigaste. Fyll i varje gång, inte i e
 | Datum | Vilka var med | Hinder | Beslut |
 |-------|---------------|--------|--------|
 |2026-12-17       | Emma, Filippa, Luvinda, Samar|Luvinda kan inte plugga på lördag så vi ändrade i det föreslagna tidsschemat så att han kan göra sina delar på fredag.|Om svaret avbryts halvvägs in så ska inte halva texten visas, det ska komma upp ett begripligt felmeddelande istället.|
-|       |               |        |        |
+|2026-12-18      |Emma, Filippa, Luvinda, Samar | Inga tydliga hinder, mer schema problem. Dessa löstes genom att förtydliga och korigera planen| Beslut kring dokumentationenuppdelning|
 
 ## Sprintplanering
-
 **Sprint 1** (mån 14 dec)
 - Mål:
 - Stories vi tar (se `BACKLOG.md`):
