@@ -26,9 +26,25 @@ public class ChatSessionTests
         Assert.Equal("Ho ho ho!", reply.Text);
     }
 
-    // TODO slice 3: andra frågan skickar med BÅDE första frågan, första svaret och den nya frågan.
-    //   Tips: kontrollera argumentet med client.Received().SendAsync(Arg.Is<IReadOnlyList<ChatMessage>>(h => ...), ...)
-    //   eller använd FakeChatClient och läs LastHistory.
+    [Fact]
+    public async Task AskAsync_SecondQuestion_SendsWholeHistoryInOrder()
+    {
+        // Arrange
+        var sent = new List<List<ChatMessage>>();
+        IChatClient client = Substitute.For<IChatClient>();
+        client.SendAsync(Arg.Do<IReadOnlyList<ChatMessage>>(h => sent.Add(h.ToList())), Arg.Any<CancellationToken>())
+              .Returns(new ChatReply("Hej Kim!"), new ChatReply("Du heter Kim."));
+        var session = new ChatSession(client);
+
+        // Act
+        await session.AskAsync("Jag heter Kim");
+        await session.AskAsync("Vad heter jag?");
+
+        // Assert
+        Assert.Equal(new[] { ChatMessage.User("Jag heter Kim"), ChatMessage.Assistant("Hej Kim!"),
+            ChatMessage.User("Vad heter jag?") }, sent[1]);
+    }
+
     // TODO slice 4: de inbakade fakta finns först i historiken, redan vid första frågan.
     // TODO slice 5: tomteprompten finns först i historiken.
     // TODO: när klienten kastar ChatException ska historiken inte få en halv fråga utan svar. Besluta och testa.
