@@ -7,5 +7,5 @@ namespace Chatbox.Chat;
 /// </summary>
 public class StartMessages
 {
-    public static IReadOnlyList<ChatMessage> Create() => [];
+    public static IReadOnlyList<ChatMessage> Create() => [SantaPrompt.Message];
 }

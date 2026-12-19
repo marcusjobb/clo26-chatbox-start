@@ -112,5 +112,4 @@ public class ChatSessionTests
     }
 
     // TODO slice 4: de inbakade fakta finns först i historiken, redan vid första frågan.
-    // TODO slice 5: tomteprompten finns först i historiken.
 }
