@@ -10,7 +10,7 @@ IConfiguration config = new ConfigurationBuilder()
     .Build();
 
 IChatClient client = CreateClient(config);
-var session = new ChatSession(client);
+var session = new ChatSession(client, StartMessages.Create());
 
 Console.WriteLine("Tomtens automagiska chatbox. Skriv 'sluta' för att avsluta.");
 while (true)
