@@ -7,26 +7,45 @@ namespace Chatbox.Chat;
 /// Kärnan i chatboxen. Den känner bara till <see cref="IChatClient"/>, aldrig OpenRouter eller 1minAI.
 /// Då kan den testas med en mock, helt utan nätverk.
 ///
-/// DEN HÄR VERSIONEN FUNGERAR, MEN HAR INGET MINNE: varje fråga skickas ensam, så tomten glömmer allt ni sagt tidigare.
-/// Prova själva: säg "Jag heter Kim", och fråga sedan "Vad heter jag?". Det är er uppgift att ändra på det.
-///
-/// Slice 3: historiken. Hela chatten är en lista av meddelanden som skickas med vid varje anrop.
+/// Slice 3: historiken. Hela samtalet skickas med vid varje anrop, så att tomten minns vad ni sagt.
+/// Bara hela frågepar sparas: en fråga som misslyckas hamnar aldrig i historiken.
 /// Slice 4: fakta som är inbakade från start, så att tomten "vet" dem utan att någon frågat.
 /// Slice 5: tomteprompten, en systemprompt som får tomten att prata elfiskt.
 /// Slice 6: starta ett nytt samtal (och som VG: spara och ladda).
-///
-/// Skriv testerna FÖRST (tests/Chatbox.Tests). Lägg till det ni behöver, till exempel en egenskap för historiken.
 /// </summary>
 public sealed class ChatSession
 {
+    // Fem hela frågepar räcker för att tomten ska hänga med i samtalet,
+    // utan att varje anrop blir långt (och dyrt) när man chattat länge.
+    private const int MaxExchanges = 5;
+    private const int MessagesPerExchange = 2;
+
     private readonly IChatClient _client;
+    private readonly List<ChatMessage> _history = [];
 
     public ChatSession(IChatClient client) => _client = client;
 
-    public Task<ChatReply> AskAsync(string userText, CancellationToken cancellationToken = default)
+    public async Task<ChatReply> AskAsync(string userText, CancellationToken cancellationToken = default)
     {
-        // Bara den här frågan skickas, ingen historik. Det är därför det inte finns något minne.
-        var message = new List<ChatMessage> { ChatMessage.User(userText) };
-        return _client.SendAsync(message, cancellationToken);
+        ChatMessage question = ChatMessage.User(userText);
+        List<ChatMessage> request = [.. _history, question];
+
+        // Kastar klienten ett fel kommer vi aldrig förbi den här raden.
+        // Då sparas varken frågan eller ett halvt svar, och nästa fråga skickas utan dem.
+        ChatReply reply = await _client.SendAsync(request, cancellationToken);
+
+        _history.Add(question);
+        _history.Add(ChatMessage.Assistant(reply.Text));
+        KeepOnlyLatestExchanges();
+        return reply;
+    }
+
+    private void KeepOnlyLatestExchanges()
+    {
+        int maxMessages = MaxExchanges * MessagesPerExchange;
+        if (_history.Count > maxMessages)
+        {
+            _history.RemoveRange(0, _history.Count - maxMessages);
+        }
     }
 }
