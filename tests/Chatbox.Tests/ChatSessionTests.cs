@@ -111,5 +111,4 @@ public class ChatSessionTests
         Assert.Equal([ChatMessage.User("Ny fråga")], sent);
     }
 
-    // TODO slice 4: de inbakade fakta finns först i historiken, redan vid första frågan.
 }
