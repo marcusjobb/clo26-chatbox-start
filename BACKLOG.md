@@ -145,7 +145,7 @@ Scenario: Tomteprompten ligger kvar först senare i samtalet
 
 ### US-6: Starta ett nytt samtal
 Som användare vill jag kunna börja om, så att tomten glömmer det vi pratat om.
-Estimat: 2 timmar     Status: Att göra     Sprint: 2     Ansvarig:
+Estimat: 2 timmar     Status: Klar     Sprint: 2     Ansvarig: David
 
 Acceptanskriterier (Gherkin):
 
