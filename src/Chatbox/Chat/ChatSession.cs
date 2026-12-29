@@ -33,4 +33,8 @@ public sealed class ChatSession
         _history.Add(ChatMessage.Assistant(reply.Text));
         return reply;
     }
+    
+    public void StartNewConversation()
+    {
+    }
 }
