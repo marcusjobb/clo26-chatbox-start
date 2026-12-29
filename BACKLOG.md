@@ -11,7 +11,7 @@ Marcus är Product Owner. Ni skriver user stories, estimerar och tar dem i prior
 | US-3 | Tomten minns samtalet | 4 timmar | Klar | 1 | Anton |
 | US-4 | Tomten kan fakta om verkstaden från start | 2 timmar | Att göra | 2 | |
 | US-5 | Tomten pratar elfiskt | 2 timmar | Klar | 2 | David |
-| US-6 | Starta ett nytt samtal | 2 timmar | Att göra | 2 | |
+| US-6 | Starta ett nytt samtal | 2 timmar | Klar | 2 | David|
 | US-7 | Inget krasch när svaret saknar choices | 2 timmar | Att göra | 2 | |
 
 (Status: Att göra, Pågår, Klar.)
@@ -145,7 +145,7 @@ Scenario: Tomteprompten ligger kvar först senare i samtalet
 
 ### US-6: Starta ett nytt samtal
 Som användare vill jag kunna börja om, så att tomten glömmer det vi pratat om.
-Estimat: 2 timmar     Status: Att göra     Sprint: 2     Ansvarig:
+Estimat: 2 timmar     Status: Klar     Sprint: 2     Ansvarig: David
 
 Acceptanskriterier (Gherkin):
 
