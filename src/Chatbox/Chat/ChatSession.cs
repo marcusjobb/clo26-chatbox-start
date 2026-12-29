@@ -36,5 +36,6 @@ public sealed class ChatSession
     
     public void StartNewConversation()
     {
+        _history.Clear();
     }
 }
