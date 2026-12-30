@@ -49,6 +49,11 @@ En rad per möte, kort. Hindren är det viktigaste. Fyll i varje gång, inte i e
 | 2026-12-15 | Alla | Förstå uppgiften och komma igång med startrepot. | Vi läser igenom uppgiften och koden för att börja. |
 | 2026-12-16 | Alla | Rollfördelning i gruppen. | Vi sätter upp kanbantavlan och fördelar roller och uppgifter. |
 | 2026-12-17 | Alla | Att komma igång med varsin del utan krockar. | Vi påbörjar US-1, US-2 och US-3 och städar upp inför review på fredag. |
+| 2026-12-18 | Alla | Avstämning inför Sprint 1-review och genomgång av kvarvarande PR/dokumentstatus. | Vi genomförde Sprint 1-review med Marcus och stängde Sprint 1 med alla planerade stories i hamn. |
+| 2026-12-19 | Alla | Uppföljning efter reviewen och att hålla koll på gemensamma filer. | Vi fortsätter med upprensning efter merge och synkar lokal `main` innan nästa steg. |
+| 2026-12-21 | Alla | Otydliga kortnamn på tavlan och risk för krasch i `OpenRouterResponseParser` om `choices` saknas. | Vi byter till Sprint 2-roller där uppgifterna roterar, döper om korten till US/TASK/TEST/DOC och lägger in Sprint 2-storyerna i `BACKLOG.md`. |
+| 2026-12-22 | Alla | Avvägning mellan nya Sprint 2-kort (`US-4`, `US-5`, `US-6`, `TASK-1`, `TASK-2`) | Vi prioriterar G kraven först och låter VG-kort ligga i Backlog tills vi vet vad vi hinner. |
+| 2026-12-23 | Alla | Tentadag, inget riktigt möte i gruppen | Kort avstämning i chatten; inga tyngre uppgifter eller nya saker under dagen. |
 
 ## Sprintplanering
 
