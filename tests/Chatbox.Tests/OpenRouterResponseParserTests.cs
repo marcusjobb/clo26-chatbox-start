@@ -22,58 +22,62 @@ public class OpenRouterResponseParserTests
         //Assert
         Assert.Equal("Ho ho ho! Renarna mår utmärkt, tack för att du frågar.", reply.Text);
     }
-    //Sceanrio: Fel trots 200
+    // Scenario: Fel trots att leverantören svarar 200
     [Fact]
     public void Parse_ErrorWithStatus200_ThrowsChatException()
     {
-        //Arrange
+        // Arrange
         string body = TestFiles.Read("openrouter_error_200.json");
 
-        //Act
-        Action act = () => OpenRouterResponseParser.Parse(200, body);
+        // Act
+        var ex = Assert.Throws<ChatException>(() => OpenRouterResponseParser.Parse(200, body));
 
-        //Assert
-        Assert.Throws<ChatException>(act);
-
+        // Assert
+        Assert.Equal(200, ex.StatusCode);
+        Assert.Equal("502", ex.Code);
+        Assert.Contains("Något gick fel", ex.Message, StringComparison.OrdinalIgnoreCase);
     }
     // Scenario: Svaret avbryts mitt i
     [Fact]
     public void Parse_ErrorMidResponse_ThrowsChatException()
     {
-        //Arrange
+        // Arrange
         string body = TestFiles.Read("openrouter_error_mid.json");
 
-        //Act
-        Action act = () => OpenRouterResponseParser.Parse(200, body);
+        // Act
+        var ex = Assert.Throws<ChatException>(() => OpenRouterResponseParser.Parse(200, body));
 
-        //Assert
-        Assert.Throws<ChatException>(act);
+        // Assert
+        Assert.Equal(200, ex.StatusCode);
+        Assert.Contains("avbröts", ex.Message, StringComparison.OrdinalIgnoreCase);
     }
-    //Svaret är inte JSON
+    // Scenario: Svaret är inte JSON
     [Fact]
     public void Parse_NotJson_ThrowsChatException()
     {
         //Arrange
         string body = "<html>Bad gateway</html>";
 
-        //Act
-        Action act = () => OpenRouterResponseParser.Parse(502, body);
+        // Act
+        var ex = Assert.Throws<ChatException>(() => OpenRouterResponseParser.Parse(502, body));
 
         //Assert
-        Assert.Throws<ChatException>(act);
+        Assert.Equal(502, ex.StatusCode);
+        Assert.Contains("Svaret från OpenRouter gick inte att läsa.", ex.Message, StringComparison.OrdinalIgnoreCase);
     }
-    //Scenario: Svaret är Tomt
+    // Scenario: Svaret saknar text
     [Fact]
     public void Parse_ResponseEmpty_ThrowsChatException()
     {
-        //Arrange
+        // Arrange
         string body = TestFiles.Read("openrouter_empty_content.json");
 
-        //Act
-        Action act = () => OpenRouterResponseParser.Parse(200, body);
+        // Act
+        var ex = Assert.Throws<ChatException>(() => OpenRouterResponseParser.Parse(200, body));
 
-        //Assert
-        Assert.Throws<ChatException>(act);
+        // Assert
+        Assert.Equal(200, ex.StatusCode);
+        Assert.Contains("OpenRouter skickade ett tomt svar.", ex.Message, StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]
@@ -81,56 +85,56 @@ public class OpenRouterResponseParserTests
     {
         // Arrange
         string body = TestFiles.Read("openrouter_error_401.json");
-        
+
         // Act
         var ex = Assert.Throws<ChatException>(() => OpenRouterResponseParser.Parse(401, body));
-        
+
         // Assert
         Assert.Equal(401, ex.StatusCode);
         Assert.Contains("nyckel", ex.Message, StringComparison.OrdinalIgnoreCase);
     }
-    
+
     [Fact]
     public void Parse_Status402_ThrowsChatExceptionAboutCredit()
     {
         // Arrange
         string body = TestFiles.Read("openrouter_error_402.json");
-        
+
         // Act
         var ex = Assert.Throws<ChatException>(() => OpenRouterResponseParser.Parse(402, body));
-        
+
         // Assert
         Assert.Equal(402, ex.StatusCode);
         Assert.Contains("kredit", ex.Message, StringComparison.OrdinalIgnoreCase);
     }
-    
+
     [Fact]
     public void Parse_Status429_ThrowsChatExceptionAskingToWait()
     {
         // Arrange
         string body = TestFiles.Read("openrouter_error_429.json");
-        
+
         // Act
         var ex = Assert.Throws<ChatException>(() => OpenRouterResponseParser.Parse(429, body));
-        
+
         // Assert
         Assert.Equal(429, ex.StatusCode);
         Assert.Contains("vänta", ex.Message, StringComparison.OrdinalIgnoreCase);
     }
-    
+
     [Fact]
     public void Parse_Status400_ThrowsChatExceptionAboutModel()
     {
         // Arrange
         string body = TestFiles.Read("openrouter_error_400.json");
-        
+
         // Act
         var ex = Assert.Throws<ChatException>(() => OpenRouterResponseParser.Parse(400, body));
-        
+
         // Assert
         Assert.Equal(400, ex.StatusCode);
         Assert.Contains("modell", ex.Message, StringComparison.OrdinalIgnoreCase);
     }
-    
+
     // De fyra formerna står i UPPGIFT.md. Skriv ett test för var och en, plus två egna: inte JSON, och tom text.
 }
